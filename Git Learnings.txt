@@ -1,0 +1,94 @@
+My Understanding of Git (Till Now)
+
+Git is a version control system. It is used to keep track of every change made to a project. It stores the complete history of the project, so I can go back to any previous version whenever needed. Git works locally on my computer, while GitHub is a remote place where I can store and share my Git repository.
+
+When I create a project, I first initialize Git using git init. This creates a hidden .git folder, which stores all the Git information like commits, branches, references, logs, and configuration. The actual project files remain outside this folder.
+
+Git mainly has three stages: Working Directory, Staging Area, and Repository. The Working Directory is where I create or edit files. After making changes, I use git add to move those changes to the Staging Area. The Staging Area is like a temporary area where I decide what should go into the next commit. Then I use git commit to permanently save those staged changes into the local Git repository. A commit is simply a snapshot of my project at a particular point in time.
+
+The git status command helps me know whether my files are untracked, modified, staged, or already committed. The git log command shows the complete history of commits, and git log --oneline shows the history in a short and simple format.
+
+Every commit has a unique commit ID. Git also has something called HEAD. HEAD is simply a pointer that points to the latest commit of the currently active branch. Whenever I create a new commit, HEAD automatically moves to that new commit.
+
+Initially, Git creates a branch called master, but nowadays almost every project uses main, so I rename it using git branch -M main. A branch is not a copy of the project. A branch is simply a lightweight pointer that points to the latest commit in a particular line of development. Branches do not duplicate files or create separate folders. They only point to different commits in the same Git history.
+
+
+When I merge a feature branch into the main branch, Git first checks whether main has changed after the feature branch was created. If main has not changed, Git performs a Fast-Forward Merge. This means Git does not create a new commit. Instead, it simply moves the main pointer forward to where the feature branch is currently pointing. I can think of it like watching a video. Suppose main is currently at 10 minutes, and the Rathimaan branch is at 15 minutes. When I merge, Git simply fast-forwards the main pointer from 10 minutes to 15 minutes. Both main and Rathimaan now point to the same latest commit.
+
+Before Merge
+
+main       → 10 min
+
+Rathimaan  → 15 min
+
+
+After Merge (Fast-Forward)
+
+main       → 15 min
+
+Rathimaan  → 15 min
+
+However, if both branches have new commits, Git cannot simply move the pointer because both branches have progressed independently. In that case, Git creates a Merge Commit, which combines the histories of both branches into one.
+
+Before Merge
+
+A ---- B ---- C ---- E
+               ▲       ▲
+               │       │
+          Rathimaan   main
+
+
+Git creates a Merge Commit
+
+A ---- B ---- C ---- E -------- M
+               \              /
+                D------------
+
+Here, M is the new merge commit. After the merge, the main branch points to M, while the Rathimaan branch still points to its latest commit (D) unless I delete the branch. This usually happens when both main and the feature branch have received new commits before merging.
+
+
+Suppose I am developing Instagram. I may have different features like login, logout, and profile. I create one branch for each feature. Each developer works only on their own branch. While developing, each branch gets its own commits, so that branch pointer moves forward with every new commit. The other branches remain where they are until changes are made on them.
+
+When a feature is completed, I merge that feature branch into the main branch. If the main branch has not changed after the feature branch was created, Git performs a Fast-Forward Merge. In this case, Git simply moves the main pointer to where the feature branch is currently pointing. No new merge commit is created. If both main and the feature branch have new commits, Git creates a separate merge commit to combine both histories.
+
+After successfully merging a feature into main, the feature branch has completed its purpose and is usually deleted. The main branch always contains the latest stable version of the project.
+
+Git works locally on my computer. GitHub is simply another repository stored on the internet. To connect my local repository with GitHub, I use:
+
+git remote add origin <repository-url>
+
+Here, origin is not created by GitHub. It is just a nickname that Git uses to refer to my remote GitHub repository. I could even rename it to something else if I wanted.
+
+The remote repository also has branches. If my local repository has main, login, logout, and profile, the remote repository can also have the same branches. They are independent repositories, but I synchronize them using Git commands.
+
+When I push my local main branch for the first time, I use:
+
+git push -u origin main
+
+The -u option sets the upstream relationship. It tells Git that my local main branch is connected to the remote origin/main branch. After this relationship is created, I can simply use git push and git pull without specifying the remote and branch names every time.
+
+The same applies to every new branch. If I create a login branch and want to upload it to GitHub for the first time, I use:
+
+git push -u origin login
+
+Now the local login branch is connected to the remote origin/login branch.
+
+One concept that confused me initially was origin/main. I now understand that origin refers to the remote GitHub repository, but origin/main is actually a local reference that represents my last known state of GitHub's main branch. It is not the actual GitHub branch. Git keeps this reference locally so it can compare my local main branch with the remote main branch.
+
+When I run git push, my local commits are uploaded to the corresponding branch on GitHub. When I run git pull, Git first downloads the latest changes from GitHub and then merges those changes into my current local branch. In simple words, git pull means download + merge.
+
+
+
+For a personal project, my workflow is usually:
+
+Create Branch
+→ Make Changes
+→ Commit
+→ Merge into main
+→ Push main to GitHub
+
+In companies, the workflow is usually different. A developer works on a feature branch, pushes that feature branch to GitHub, and creates a Pull Request. A team lead or manager reviews the code, and after approval, GitHub merges the feature branch into the main branch. Other developers then use git pull to get the latest changes into their own local repositories.
+
+Finally, I now understand the most important concept in Git:
+
+A branch is simply a pointer to the latest commit of a line of development. Commits store the project history, and branches only move from one commit to another as new commits are created or merged. This single idea explains how Git handles branches, merges, pushes, and pulls.
