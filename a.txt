@@ -1,0 +1,2 @@
+I am Sanjay in A file
+I am going to learn git in 1hour
