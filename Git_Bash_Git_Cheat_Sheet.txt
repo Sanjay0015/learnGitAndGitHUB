@@ -1,69 +1,223 @@
-Git Bash + Git Cheat Sheet
+==============================================================
+           Git Bash + Git Cheat Sheet
+==============================================================
 
+--------------------------------------------------------------
 File & Folder Commands
+--------------------------------------------------------------
 
-pwd - Show current folder ls - List files/folders ls -a - Show hidden
-files ls -l - Detailed list cd folder - Enter folder cd .. - Go back one
-folder cd ~ - Go to home directory mkdir folder - Create folder mkdir -p
-a/b/c - Create nested folders rmdir folder - Remove empty folder rm -r
-folder - Delete folder with contents rm -rf folder - Force delete folder
+pwd                     - Show current folder
+ls                      - List files and folders
+ls -a                   - Show hidden files
+ls -l                   - Detailed file list
 
+cd folder               - Enter folder
+cd ..                   - Go back one folder
+cd ~                    - Go to home directory
+
+mkdir folder            - Create folder
+mkdir -p a/b/c          - Create nested folders
+
+rmdir folder            - Remove empty folder
+rm -r folder            - Delete folder with contents
+rm -rf folder           - Force delete folder
+
+--------------------------------------------------------------
 File Commands
+--------------------------------------------------------------
 
-touch file.txt - Create file cat file.txt - View file echo “Hello” >
-file.txt - Write to file echo “Hello” >> file.txt - Append text cp
-file.txt backup.txt - Copy file mv old.txt new.txt - Rename file mv
-file.txt folder/ - Move file rm file.txt - Delete file
+touch file.txt          - Create a file
+cat file.txt            - View file contents
 
-Open Files/Folders
+echo "Hello" > file.txt
+                        - Write to file (overwrite)
 
-notepad file.txt - Open in Notepad code . - Open current folder in VS
-Code code file.txt - Open file in VS Code explorer . - Open current
-folder in File Explorer
+echo "Hello" >> file.txt
+                        - Append text to file
 
+cp file.txt backup.txt  - Copy file
+mv old.txt new.txt      - Rename file
+mv file.txt folder/     - Move file
+rm file.txt             - Delete file
+
+--------------------------------------------------------------
+Open Files & Folders
+--------------------------------------------------------------
+
+notepad file.txt        - Open file in Notepad
+code .                  - Open current folder in VS Code
+code file.txt           - Open file in VS Code
+explorer .              - Open current folder in File Explorer
+
+--------------------------------------------------------------
 Search & View
+--------------------------------------------------------------
 
-clear - Clear terminal history - Show command history Ctrl + R - Search
-previous commands find . -name “*.java” - Find Java files head
-file.txt - First 10 lines tail file.txt - Last 10 lines less file.txt -
-Read file page by page tree - Show folder structure (if installed)
+clear                   - Clear terminal
+history                 - Show command history
+Ctrl + R                - Search previous commands
 
+find . -name "*.java"   - Find Java files
+
+head file.txt           - Show first 10 lines
+tail file.txt           - Show last 10 lines
+less file.txt           - Read file page by page
+
+tree                    - Show folder structure (if installed)
+
+--------------------------------------------------------------
 System Commands
+--------------------------------------------------------------
 
-whoami - Current user date - Current date/time hostname - Computer name
+whoami                  - Show current user
+date                    - Show current date/time
+hostname                - Show computer name
 
-Git Commands
 
-Initialize git init git clone
 
-Status git status
 
-Configure git config –global user.name “Your Name” git config –global
-user.email “you@example.com” git config –list
 
-Stage & Commit git add file.txt git add . git commit -m “First commit”
 
-History git log git log –oneline git log –graph –oneline –all
 
-Differences git diff git diff –staged
 
-Undo git restore file.txt git restore –staged file.txt
 
-Branches git branch git switch branch-name git switch -c new-branch git
-branch -d branch-name
+==============================================================
+                 Git Commands
+==============================================================
 
-Merge git switch main git merge branch-name
+--------------------------------------------------------------
+Initialize Repository
+--------------------------------------------------------------
 
-Remote git remote add origin git remote -v
+git init                - Initialize a Git repository
+git clone <repository>  - Clone a repository
 
-Push & Pull git push git push -u origin main git pull git fetch
+--------------------------------------------------------------
+Status
+--------------------------------------------------------------
 
-Stash git stash git stash list git stash pop
+git status              - Show repository status
 
-Reset git reset –soft HEAD~1 git reset –hard HEAD~1
+--------------------------------------------------------------
+Configuration
+--------------------------------------------------------------
 
-Most Used Commands
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list
 
-pwd ls cd mkdir touch cat mv cp rm code . git status git add . git
-commit -m “message” git log –oneline git branch git switch -c
-branch-name git merge branch-name git push git pull
+--------------------------------------------------------------
+Stage & Commit
+--------------------------------------------------------------
+
+git add file.txt        - Stage a file
+git add .               - Stage all changes
+
+git commit -m "First commit"
+                        - Commit staged changes
+
+--------------------------------------------------------------
+History
+--------------------------------------------------------------
+
+git log
+git log --oneline
+git log --graph --oneline --all
+
+--------------------------------------------------------------
+View Differences
+--------------------------------------------------------------
+
+git diff                - Unstaged changes
+git diff --staged       - Staged changes
+
+--------------------------------------------------------------
+Undo Changes
+--------------------------------------------------------------
+
+git restore file.txt            - Discard file changes
+git restore --staged file.txt   - Unstage a file
+
+--------------------------------------------------------------
+Branches
+--------------------------------------------------------------
+
+git branch                  - List branches
+git switch branch-name      - Switch branch
+git switch -c new-branch    - Create & switch branch
+git branch -d branch-name   - Delete branch
+
+--------------------------------------------------------------
+Merge
+--------------------------------------------------------------
+
+git switch main
+git merge branch-name
+
+--------------------------------------------------------------
+Remote Repository
+--------------------------------------------------------------
+
+git remote add origin <repository-url>
+git remote -v
+
+--------------------------------------------------------------
+Push & Pull
+--------------------------------------------------------------
+
+git push
+git push -u origin main
+git pull
+git fetch
+
+--------------------------------------------------------------
+Stash
+--------------------------------------------------------------
+
+git stash
+git stash list
+git stash pop
+
+--------------------------------------------------------------
+Reset
+--------------------------------------------------------------
+
+git reset --soft HEAD~1
+git reset --hard HEAD~1
+
+
+
+
+
+
+
+
+
+
+
+==================================================
+            Most Frequently Used Commands
+==================================================
+
+pwd
+ls
+cd
+mkdir
+touch
+cat
+mv
+cp
+rm
+code .
+
+git status
+git add .
+git commit -m "message"
+git log --oneline
+
+git branch
+git switch -c branch-name
+git merge branch-name
+
+git push
+git pull
